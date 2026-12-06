@@ -1,0 +1,3 @@
+# Static hosting (Netlify / Cloudflare Pages / GitHub Pages): publish the "static" folder.
+[build]
+  publish = "static"

@@ -1,0 +1,128 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>BINDU • A 2am Drone Show</title>
+<meta name="description" content="A 2am idea that turned interesting – a drone light show that draws BINDU.">
+<meta name="theme-color" content="#000000">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo+Black&family=Fredoka:wght@500;600;700&family=Orbitron:wght@500;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+<div id="loader"><div class="ring"></div><p>Preparing the drones…</p></div>
+
+<main id="stage" aria-label="BINDU drone show">
+
+  <!-- story style progress bars -->
+  <div class="bars" aria-hidden="true"><i><b></b></i><i><b></b></i><i><b></b></i></div>
+
+  <!-- ===================== SCENE 1 : 2am coding ===================== -->
+  <section class="scene" id="s1">
+    <div class="titleblock">
+      <h1 class="t-main" id="introTitle">My brain at 2am</h1>
+      <p class="t-sub" id="introSub"></p>
+    </div>
+    <div class="laptop" id="laptop">
+      <div class="lid">
+        <div class="screen">
+          <div class="winbar"><span></span><span></span><span></span></div>
+          <pre id="code"></pre>
+        </div>
+        <div class="edge"></div>
+      </div>
+      <div class="keys" id="keys"></div>
+    </div>
+    <div class="flash" id="flash"></div>
+  </section>
+
+  <!-- ===================== SCENE 2 : drone show ===================== -->
+  <section class="scene" id="s2">
+    <svg class="bg2" viewBox="0 0 100 177.78" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+      <defs>
+        <linearGradient id="gGlow" x1="0" y1="0" x2="0" y2="1">
+          <stop offset="0" stop-color="#6a1fd0" stop-opacity="0"/>
+          <stop offset=".55" stop-color="#7b2ff7" stop-opacity=".55"/>
+          <stop offset="1" stop-color="#2a0a5e" stop-opacity="0"/>
+        </linearGradient>
+        <linearGradient id="gBar" x1="0" y1="0" x2="0" y2="1">
+          <stop offset="0" stop-color="#2a2a30"/><stop offset="1" stop-color="#0e0e12"/>
+        </linearGradient>
+      </defs>
+      <!-- laptop lid edge, top -->
+      <g transform="rotate(8 50 40)">
+        <rect x="-6" y="29" width="120" height="3.6" rx="1" fill="url(#gBar)" stroke="#3a3a42" stroke-width=".25"/>
+        <circle cx="8" cy="30.8" r=".55" fill="#ff5f57"/><circle cx="10.2" cy="30.8" r=".55" fill="#febc2e"/><circle cx="12.4" cy="30.8" r=".55" fill="#28c840"/>
+        <rect x="16" y="30.2" width="14" height="1.2" rx=".5" fill="#2e2e36"/>
+        <rect x="-6" y="32.6" width="120" height="70" fill="#050507"/>
+      </g>
+      <!-- purple city glow + skyline -->
+      <g id="glow2">
+        <rect x="-10" y="112" width="120" height="34" fill="url(#gGlow)"/>
+        <g id="skyline" transform="rotate(6 50 135)" fill="#07040d"></g>
+      </g>
+      <!-- keyboard lines -->
+      <g stroke="#1b1b24" stroke-width=".35" fill="none" transform="rotate(8 50 150)">
+        <path d="M-10 150 H110"/><path d="M-10 158 H110"/><path d="M-10 166 H110"/><path d="M-10 174 H110"/>
+        <path d="M6 146 V180"/><path d="M26 146 V180"/><path d="M46 146 V180"/><path d="M66 146 V180"/><path d="M86 146 V180"/>
+      </g>
+    </svg>
+    <div class="titleblock">
+      <h1 class="t-main" id="droneTitle">And somehow</h1>
+      <p class="t-sub" id="droneSub"></p>
+    </div>
+    <canvas id="cv"></canvas>
+  </section>
+
+  <!-- ===================== SCENE 3 : moon & sign ===================== -->
+  <section class="scene" id="s3">
+    <div class="sky"></div>
+    <div id="stars"></div>
+    <div class="moon" id="moon">
+      <svg viewBox="0 0 100 100" aria-hidden="true">
+        <defs>
+          <radialGradient id="mGlow"><stop offset="0" stop-color="#fff6d0" stop-opacity=".55"/><stop offset="1" stop-color="#fff6d0" stop-opacity="0"/></radialGradient>
+          <radialGradient id="mBody" cx=".4" cy=".35"><stop offset="0" stop-color="#f7ecd0"/><stop offset="1" stop-color="#e3d3a8"/></radialGradient>
+        </defs>
+        <circle cx="50" cy="50" r="49" fill="url(#mGlow)"/>
+        <circle cx="50" cy="50" r="31" fill="url(#mBody)"/>
+        <circle cx="36" cy="36" r="4.6" fill="#d8c796" opacity=".7"/>
+        <circle cx="62" cy="62" r="3.4" fill="#d8c796" opacity=".6"/>
+        <circle cx="64" cy="38" r="2.4" fill="#d8c796" opacity=".6"/>
+        <path d="M37 49 q4 -4 8 0" stroke="#5a4636" stroke-width="1.8" fill="none" stroke-linecap="round"/>
+        <path d="M55 49 q4 -4 8 0" stroke="#5a4636" stroke-width="1.8" fill="none" stroke-linecap="round"/>
+        <circle cx="38" cy="56" r="4" fill="#f09a9a" opacity=".65"/>
+        <circle cx="62" cy="56" r="4" fill="#f09a9a" opacity=".65"/>
+        <path d="M44 57 q6 7 12 0" stroke="#5a4636" stroke-width="1.8" fill="none" stroke-linecap="round"/>
+      </svg>
+    </div>
+
+    <div id="sign">
+      <i class="tape l"></i><i class="tape r"></i>
+      <div class="face" id="faceA"><span class="a1" id="l1">comment</span><b class="a2" id="l2">PROMPT</b><span class="a3" id="l3"></span></div>
+      <div class="face" id="faceB"><b class="b1" id="f1">follow</b><span class="b2" id="f2"></span></div>
+    </div>
+
+    <div id="bubble"><span></span><span></span><span></span></div>
+
+    <div id="pill"><em id="pillTxt">following</em></div>
+    <div id="sparks"></div>
+
+    <svg class="hills" viewBox="0 0 100 20" preserveAspectRatio="none" aria-hidden="true">
+      <polygon fill="#3a4580" points="0,20 0,9 6,5 12,9 19,4 26,8 33,3 41,8 48,5 56,9 63,4 71,8 78,5 86,9 93,4 100,8 100,20"/>
+      <polygon fill="#4b58a0" points="0,20 0,13 8,9 15,13 24,8 31,12 40,9 47,13 55,10 64,13 72,9 80,13 88,10 100,13 100,20"/>
+      <polygon fill="#2d3770" points="0,20 0,17 10,14 20,17 32,13 44,17 58,14 70,17 82,14 100,17 100,20"/>
+    </svg>
+  </section>
+
+  <button id="replay" type="button" aria-label="Replay">↻ Replay</button>
+  <div id="hint">tap sides = prev / next &nbsp;•&nbsp; tap middle = pause</div>
+</main>
+
+<script src="js/app.js"></script>
+</body>
+</html>
